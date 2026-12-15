@@ -1,0 +1,13 @@
+{
+  "name": "nl2sql-local",
+  "owner": {
+    "name": "NL2SQL training project"
+  },
+  "plugins": [
+    {
+      "name": "nl2sql-toolkit",
+      "source": "./nl2sql-toolkit",
+      "description": "Helper hooks for the NL2SQL-over-ITSM project: reminds you to re-run the semantic catalog build when semantics/ is edited."
+    }
+  ]
+}

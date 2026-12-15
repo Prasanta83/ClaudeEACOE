@@ -1,0 +1,5 @@
+{
+  "name": "nl2sql-toolkit",
+  "description": "Helper hooks for the NL2SQL-over-ITSM project. Reminds you to re-run the semantic catalog build whenever a file under semantics/ is edited.",
+  "version": "0.1.0"
+}
