@@ -2,4 +2,11 @@
 # NOTE: sqlite3 ships with the Python standard library, so it is NOT listed here.
 # The ONLY runtime dependencies for the Day 1 naive spike are:
 openai==1.51.2          # runtime: the app calls the OpenAI API to generate SQL
-python-dotenv==1.0.1    # loads OPENAI_API_KEY from your local .env file
+python-dotenv==1.0.1    # loads OPENAI_API_KEY / PII_ENCRYPTION_KEY from your local .env file
+httpx==0.27.2           # openai 1.51.2 crashes ("unexpected keyword 'proxies'") on httpx >= 0.28
+pydantic==2.9.2        # agent/llm_client.py: validates the LLM's JSON against a schema
+cryptography==43.0.1   # Fernet encryption of users.email at rest (scripts/crypto_utils.py)
+fastapi==0.115.0       # api/main.py: HTTP service (POST /ask, GET /health)
+uvicorn==0.30.6        # ASGI server: uvicorn api.main:app
+streamlit==1.39.0      # ui/app.py: chat front end (newer releases need starlette>=1, which breaks fastapi 0.115)
+pandas==2.3.3          # ui/app.py: result table (also a streamlit dependency)
